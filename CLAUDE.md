@@ -26,7 +26,7 @@ The two are being joined. `src/madlang/CodeGenerator.java` now emits **RV32I** a
 - `examples/*.madl`: sample programs, with matching reference **MIPS** `.s` files.
 - `spim-src/`: a bundled, patched SPIM. With `-show_stats` it prints `SPIM_STATS instructions=N mem_ops=M`.
 - `build/classes/`: javac output. `build/generated/`: generated `.s` files. Both directories may be stale.
-- `README.md`: the assignment spec, plus our notes on the bonus optimization. `static link.md`: the guide to nested functions and static links.
+- `README.md`: how to run MadLang on the 552 core (`make cpu` / `make cpu-test`). The original P5 assignment spec, its MIPS I/O reference and our bonus-optimization notes are in git history: `git show 5c24c04:README.md`. `static link.md`: the guide to nested functions and static links.
 
 ### The language
 - Types: `int` and `bool`.
@@ -74,7 +74,7 @@ make -s cpu-test                                                   # every test 
 - **The Makefile and back end do not match.** `make run`/`make stats` still pass the output to SPIM, which is a MIPS simulator, but `CodeGenerator` now emits RV32I. The grader expects MIPS output on SPIM. Before submitting P5 or changing targets, confirm which target the user wants.
 - **Startup and I/O** (done in `CodeGenerator`): `_start` is emitted first, at address 0. It sets `sp = 0x1000` and `s1 = 0` (the input pointer, which nothing else uses), runs `jal ra, main`, then `ebreak`. `input`/`output` resolve to `BuiltinCallable` stubs that follow the memory map below. The stubs and the `__rv32_*` helpers are emitted only when the program uses them.
 - `build/generated/add_two.s` is old MIPS output, not RV32I.
-- The examples' reference `.s` files are MIPS and use the stack-based convention from the README (`$fp`/`$ra` saved, caller pops arguments). They are not models for the RV32I output.
+- The examples' reference `.s` files are MIPS and use the stack-based convention from the original P5 spec (`$fp`/`$ra` saved, caller pops arguments; see `git show 5c24c04:README.md`). They are not models for the RV32I output.
 
 ---
 
