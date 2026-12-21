@@ -1,0 +1,16 @@
+# Build output (javac classes, generated .s, CPU runs and traces)
+build/
+
+# SPIM binaries and objects (rebuilt by `make spim` / `make run`)
+/spim
+spim-src/spim
+spim-src/src/spim
+spim-src/src/*.o
+
+.DS_Store
+
+# 552-RV32I/ is its own repo (k4i70/552-RV32I, the 552 team repo). Its files are tracked
+# here as a plain snapshot. Ignoring the folder keeps `git add .` from recording it as an
+# embedded repo. Stage edits to its tracked files with `git add -u`, and new files with
+# `git add -f <path>`.
+552-RV32I/

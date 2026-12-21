@@ -1,0 +1,14 @@
+// Runs about 44,000 cycles on the 552 core, past the testbench's old 40,000-cycle limit.
+// Expected output:
+// 2001000
+
+fn main(): int {
+    i: int = 1;
+    sum: int = 0;
+    while (i <= 2000) {
+        sum = sum + i;
+        i = i + 1;
+    }
+    output(sum);
+    return 0;
+}

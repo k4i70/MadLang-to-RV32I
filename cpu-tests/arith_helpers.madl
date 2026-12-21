@@ -1,0 +1,24 @@
+// Regression test for the __rv32_* helper register bug: each output() checks one way a * / % helper call can sit inside a larger expression.
+fn sq(x: int): int {
+    return x * x;
+}
+
+fn main(): int {
+    a: int = 7;
+    b: int = -3;
+    output(1 + 2 * 3);                      // live temp, then mul
+    output(100 - 20 / 4);                   // live temp, then div
+    output(10 + 17 % 5);                    // live temp, then rem
+    output(1 + (2 + (3 + (4 + 5 * 6))));    // four live temps, then mul
+    output(2 + 3 * (4 + 5 * 6));            // nested mul inside mul
+    output(a * b + a / b - a % b);          // signed mul/div/rem
+    output(-7 / 2);                         // truncates toward zero
+    output(-7 % 2);
+    output(a + sq(a) * 2);                  // call and mul together
+    if ((a < b * b) == (a * 2 > 13)) {      // comparison with mul on both sides
+        output(1);
+    } else {
+        output(0);
+    }
+    return 0;
+}
